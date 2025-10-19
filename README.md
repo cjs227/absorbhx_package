@@ -4,11 +4,11 @@ The **AbsorbHX Package** is a Python package designed to simulate a heat storage
 
 ## Information:
 
-This building block of this package is the `Reactor` class, which encompasses HaberBosch, Single-Vessel and Absorber reactors. The information on the `Reactor` class can be found in its module. 
+This building block of this package is the `Reactor` class, which encompasses Haber Bosch, Single-Vessel and Absorber reactors. The information on the `Reactor` class can be found in its module. 
 
 The `Reactor` class is used to build the `System` class which is constructed of two reactors. `Reactor` 1 and 2 are the inner and outer reactors, respectively. 
 
-The `System` additionally has attributes which describe the parameters for simulating the reactors including: inner heat flux, outer heat flux, inner wall temperature, gas flow direction, gas flow boundary condition, imposed flow on the system, composition of gas inlet, and temperature of gas inlet for each `Reactor`. The parameters are described with **dictionaries** which have keys of **time** [integer in min] and values of **parameter**.
+The `System` additionally has attributes which describe the parameters for simulating the `Reactors` including: inner heat flux, outer heat flux, inner wall temperature, gas flow direction, gas flow boundary condition, imposed flow on the system, composition of gas inlet, and temperature of gas inlet for each `Reactor`. The parameters are described with **dictionaries** which have keys of **time** [integer in min] and values of **parameter**.
 
 The `System` methods are:
 - `setsimulationparameters` : sets the parameters for simulating the reactors 
@@ -17,7 +17,7 @@ The `System` methods are:
 - `checkstable` : checks the stability of the system based on the temperatures and concentrations in the reactors.  
 - `resetsystem` : returns the reactors to their initial conditions
 - `resettime` : deletes the recording and sets kwargs to attributes of System
-- `runsystem` : runs the system for a given time, with system/reactor attributes recorded every **delt_record** time. The attributes to record are in the **Record1** and **Record2** lists. The availables attributes to record are:
+- `runsystem` : runs the system for a given time, with system/reactor attributes recorded every **delt_record** time. The attributes to record are in the **record1** and **record2** lists. The availables attributes to record are:
     - "Concentration N2/H2/NH3 Axial/Radial XX%" [Axial or Radial slice at XX% position]
     - "Average Concentration N2/H2/NH3 Axial/Radial XX%" [Axial or Radial slice at XX% position]
     - "Average Flow N2/H2/NH3 In/Out"
