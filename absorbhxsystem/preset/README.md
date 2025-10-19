@@ -1,0 +1,264 @@
+# Preset Absorb-HX System
+
+The **preset_system** module has the 6 typical `Reactor` configurations we consider. They all use the `System` parent class, but with different default parameters. System specific functions can be added later.  
+
+## Information:
+
+Listed below are the 6 `System` presets with the accompanying parameters.  
+
+`HaberBosch` : single `Reactor` with only catalyst
+- **name** : str name
+- **description** : str, description of system
+- **delt** : numeric, size of timestep in min. Default 0.0001.
+- **ri** : Inner radius in cm. Default 0.
+- **ro** : Outer radius in cm. Default 10.
+- **delr** : Radial discretization step. Default 0.2.
+- **w** : wall thickness. Default -1 (determined in code)
+- **w_ins** : thickness of insultation. Default -1 (same as outer radius)
+- **d** : particle diameter in cm. Default 0.5.
+- **l** : reactor length in cm. Default 30.
+- **dell** : Axial discretization step. Default is 0.4.
+- **p0** : Initial pressure in bar. Default is 200.
+- **T0** : Initial temperature in C. Default is 400.
+- **h_cat** : Enthalpy of catalysis in Joule per mole. Default 45900. 
+- **x0** : Initial mole fractions [N2, H2, NH3]. Default [0.245,0.735,0.02].
+- **cat_typ** : Str of either "Fe" or "Ru". Default "Fe". 
+- **T_amb** : ambient temperature in C. Default 25.
+- **k** : dictionary of thermal conductivities, Joule per min per cm per C. Default {'Sol':0.6,'Cat':6,'Abs':0.3,'N2':0.03,'H2':0.18,'NH3':0.042,'SS':9,'Ins':0.024}
+- **dens** : dictionary of densities, g per cm**3. Default {'Cat':1,'Abs':0.5,'SS':8,'Ins':0.025}
+- **cp** : dictionary of heat capacity. Joule per g per K for solids. Joule per mole per K for gases. Default {'Cat':0.5,'Abs':1,'N2':-1,'H2':-1,'NH3':-1,'SS':0.5,'Ins':0.8}
+- **diff** : standard diffusion coeffcient in cm**2 per s. Default 0.5. 
+- **eps** : void fraction of bed. Default 0.4.
+- **tor** : tortuosity. Default 3. 
+- **heat_inner** : dictionary of heat flux profile along inner boundary in Joule per cm**2 per min as a functon of time (keys are time). Default {0:[]}.
+- **heat_outer** : dictionary of heat flux profile along outer boundary in Joule per cm**2 per min as a functon of time (keys are time). Default {0:[]}.
+- **T_inner** : dictionary of temperaure along inner boundary in C as a functon of time (keys are time). Default {0:[]}.
+- **gas_flow** : str of gas flow direction either "Radial" or "Axial". Default "Axial".
+- **bound_cond** : str of gas flow boundary condition either "Inside/Top" or "Outside/Bottom". Default "Inside/Top".
+- **imp_flow** : dictionary of imposed flow in mole per min at boundary condition over time. Positive flow is into system (keys are time). Default {0:50}
+- **gas_inlet** : dictionary of mole fraction of gas inlet over time (keys are time). Default {0:[0.245,0.735,0.02]}.
+- **T_in** : dictionary of the inlet gas temperature over time (keys are time). Default {0:-1} (determined based on initial temperature). 
+
+`SingleVessel` : single `Reactor` with mixed catalyst and absorbent. 
+- **name** : str name
+- **description** : str, description of system
+- **delt** : numeric, size of timestep in min. Default 0.0001.
+- **ri** : Inner radius in cm. Default 0.
+- **ro** : Outer radius in cm. Default 10.
+- **delr** : Radial discretization step. Default 0.2.
+- **w** : wall thickness. Default -1 (determined in code)
+- **w_ins** : thickness of insultation. Default -1 (same as outer radius)
+- **d** : particle diameter in cm. Default 0.5.
+- **l** : reactor length in cm. Default 30.
+- **dell** : Axial discretization step. Default is 0.4.
+- **p0** : Initial pressure in bar. Default is 50.
+- **T0** : Initial temperature in C. Default is 340.
+- **h_cat** : Enthalpy of catalysis in Joule per mole. Default 45900. 
+- **x0** : Initial mole fractions [N2, H2, NH3]. Default [0.245,0.735,0.02].
+- **cat_typ** : Str of either "Fe" or "Ru". Default "Fe".
+- **rat** : numeric ratio of catalyst mass to absorbent mass. Default 1.  
+- **T_amb** : ambient temperature in C. Default 25.
+- **h_abs** : enthalpy of absorption in Joule per mole. Default 0. (determined from <AbsType>)
+- **s_abs** : entropy of absorption in Joule per mole per K. Default 0. (determined from <AbsType>)
+- **mm_abs** : molar mass of absorbent. Default 0. (determined from <AbsType>)
+- **abs_type** : str of absorbent type to extract from database. Default "MnCl2(0-1)". 
+- **accum0** : numeric [0,1] of initial molar ratio of ammonia in absorbent. Default 0.
+- **kabs** : dictionary of kinetic absorption parameters for absorbent. Default {'kabs':1E5,'Eaabs':60000,'kdes':1E5,'Eades':60000}.
+- **k** : dictionary of thermal conductivities, Joule per min per cm per C. Default {'Sol':-1,'Cat':6,'Abs':0.3,'N2':0.03,'H2':0.18,'NH3':0.042,'SS':9,'Ins':0.024}
+- **dens** : dictionary of densities, g per cm**3. Default {'Cat':1,'Abs':0.5,'SS':8,'Ins':0.025}
+- **cp** : dictionary of heat capacity. Joule per g per K for solids. Joule per mole per K for gases. Default {'Cat':0.5,'Abs':1,'N2':-1,'H2':-1,'NH3':-1,'SS':0.5,'Ins':0.8}
+- **diff** : standard diffusion coeffcient in cm**2 per s. Default 0.5. 
+- **eps** : void fraction of bed. Default 0.4.
+- **tor** : tortuosity. Default 3. 
+- **heat_inner** : dictionary of heat flux profile along inner boundary in Joule per cm**2 per min as a functon of time (keys are time). Default {0:[]}.
+- **heat_outer** : dictionary of heat flux profile along outer boundary in Joule per cm**2 per min as a functon of time (keys are time). Default {0:[]}.
+- **T_inner** : dictionary of temperaure along inner boundary in C as a functon of time (keys are time). Default {0:[]}.
+- **gas_flow** : str of gas flow direction either "Radial" or "Axial". Default "Radial".
+- **bound_cond** : str of gas flow boundary condition either "Inside/Top" or "Outside/Bottom". Default "Outside/Bottom".
+- **imp_flow** : dictionary of imposed flow in mole per min at boundary condition over time. Positive flow is into system (keys are time). Default {0:0}
+- **gas_inlet** : dictionary of mole fraction of gas inlet over time (keys are time). Default {0:[0.25,0.75,0.0]}.
+- **T_in** : dictionary of the inlet gas temperature over time (keys are time). Default {0:30}.
+
+`HeatAbsorber` : single `Reactor` absorbent and pure ammonia composition. 
+- **name** : str name
+- **description** : str, description of system
+- **delt** : numeric, size of timestep in min. Default 0.0001.
+- **ri** : Inner radius in cm. Default 1.
+- **ro** : Outer radius in cm. Default 10.
+- **delr** : Radial discretization step. Default 0.2.
+- **w** : wall thickness. Default -1 (determined in code)
+- **w_ins** : thickness of insultation. Default -1 (same as outer radius)
+- **d** : particle diameter in cm. Default 0.5.
+- **l** : reactor length in cm. Default 30.
+- **dell** : Axial discretization step. Default is 0.4.
+- **p0** : Initial pressure in bar. Default is -1. (det. by ammonia vapour pressure)
+- **T0** : Initial temperature in C. Default is -1 (det. by absorbent equilibrium).
+- **x0** : Initial mole fractions [N2, H2, NH3]. Default [0,0,1]. 
+- **T_amb** : ambient temperature in C. Default 25.
+- **h_abs** : enthalpy of absorption in Joule per mole. Default 0. (determined from <AbsType>)
+- **s_abs** : entropy of absorption in Joule per mole per K. Default 0. (determined from <AbsType>)
+- **mm_abs** : molar mass of absorbent. Default 0. (determined from <AbsType>)
+- **abs_type** : str of absorbent type to extract from database. Default "MnCl2(1-2)". 
+- **accum0** : numeric [0,1] of initial molar ratio of ammonia in absorbent. Default 1. 
+- **kabs** : dictionary of kinetic absorption parameters for absorbent. Default {'kabs':1E5,'Eaabs':60000,'kdes':1E5,'Eades':60000}.
+- **k** : dictionary of thermal conductivities, Joule per min per cm per C. Default {'Sol':-1,'Cat':6,'Abs':0.3,'N2':0.03,'H2':0.18,'NH3':0.042,'SS':9,'Ins':0.024}
+- **dens** : dictionary of densities, g per cm**3. Default {'Cat':1,'Abs':0.5,'SS':8,'Ins':0.025}
+- **cp** : dictionary of heat capacity. Joule per g per K for solids. Joule per mole per K for gases. Default {'Cat':0.5,'Abs':1,'N2':-1,'H2':-1,'NH3':-1,'SS':0.5,'Ins':0.8}
+- **diff** : standard diffusion coeffcient in cm**2 per s. Default 0.5. 
+- **eps** : void fraction of bed. Default 0.4.
+- **tor** : tortuosity. Default 3. 
+- **heat_inner** : dictionary of heat flux profile along inner boundary in Joule per cm**2 per min as a functon of time (keys are time). Default {0:[1000]}.
+- **heat_outer** : dictionary of heat flux profile along outer boundary in Joule per cm**2 per min as a functon of time (keys are time). Default {0:[]}.
+- **T_inner** : dictionary of temperaure along inner boundary in C as a functon of time (keys are time). Default {0:[]}.
+- **gas_flow** : str of gas flow direction either "Radial" or "Axial". Default "Axial".
+- **bound_cond** : str of gas flow boundary condition either "Inside/Top" or "Outside/Bottom". Default "Inside/Top".
+- **imp_flow** : dictionary of imposed flow in mole per min at boundary condition over time. Positive flow is into system (keys are time). Default {0:0}
+- **gas_inlet** : dictionary of mole fraction of gas inlet over time (keys are time). Default {0:[0,0,1]}.
+- **T_in** : dictionary of the inlet gas temperature over time (keys are time). Default {0:30}.
+
+`FlowAbsorber` : single `Reactor` absorbent and mixed gas composition. 
+- **name** : str name
+- **description** : str, description of system
+- **delt** : numeric, size of timestep in min. Default 0.0001.
+- **ri** : Inner radius in cm. Default 0.
+- **ro** : Outer radius in cm. Default 10.
+- **delr** : Radial discretization step. Default 0.2.
+- **w** : wall thickness. Default -1 (determined in code)
+- **w_ins** : thickness of insultation. Default -1 (same as outer radius)
+- **d** : particle diameter in cm. Default 0.5.
+- **l** : reactor length in cm. Default 30.
+- **dell** : Axial discretization step. Default is 0.4.
+- **p0** : Initial pressure in bar. Default is 4. 
+- **T0** : Initial temperature in C. Default is 350.
+- **x0** : Initial mole fractions [N2, H2, NH3]. Default [0.9999,0,0.0001] (absorbent cannot calculate if pressure is zero). 
+- **T_amb** : ambient temperature in C. Default 25.
+- **h_abs** : enthalpy of absorption in Joule per mole. Default 0. (determined from <AbsType>)
+- **s_abs** : entropy of absorption in Joule per mole per K. Default 0. (determined from <AbsType>)
+- **mm_abs** : molar mass of absorbent. Default 0. (determined from <AbsType>)
+- **abs_type** : str of absorbent type to extract from database. Default "MnCl2(0-1)". 
+- **accum0** : numeric [0,1] of initial molar ratio of ammonia in absorbent. Default 0. 
+- **kabs** : dictionary of kinetic absorption parameters for absorbent. Default {'kabs':1E5,'Eaabs':60000,'kdes':1E5,'Eades':60000}.
+- **k** : dictionary of thermal conductivities, Joule per min per cm per C. Default {'Sol':-1,'Cat':6,'Abs':0.3,'N2':0.03,'H2':0.18,'NH3':0.042,'SS':9,'Ins':0.024}
+- **dens** : dictionary of densities, g per cm**3. Default {'Cat':1,'Abs':0.5,'SS':8,'Ins':0.025}
+- **cp** : dictionary of heat capacity. Joule per g per K for solids. Joule per mole per K for gases. Default {'Cat':0.5,'Abs':1,'N2':-1,'H2':-1,'NH3':-1,'SS':0.5,'Ins':0.8}
+- **diff** : standard diffusion coeffcient in cm**2 per s. Default 0.5. 
+- **eps** : void fraction of bed. Default 0.4.
+- **tor** : tortuosity. Default 3. 
+- **heat_inner** : dictionary of heat flux profile along inner boundary in Joule per cm**2 per min as a functon of time (keys are time). Default {0:[]}.
+- **heat_outer** : dictionary of heat flux profile along outer boundary in Joule per cm**2 per min as a functon of time (keys are time). Default {0:[]}.
+- **T_inner** : dictionary of temperaure along inner boundary in C as a functon of time (keys are time). Default {0:[]}.
+- **gas_flow** : str of gas flow direction either "Radial" or "Axial". Default "Axial".
+- **bound_cond** : str of gas flow boundary condition either "Inside/Top" or "Outside/Bottom". Default "Inside/Top".
+- **imp_flow** : dictionary of imposed flow in mole per min at boundary condition over time. Positive flow is into system (keys are time). Default {0:10}
+- **gas_inlet** : dictionary of mole fraction of gas inlet over time (keys are time). Default {0:[0.5,0,0.5]}.
+- **T_in** : dictionary of the inlet gas temperature over time (keys are time). Default {0:-1} (same as initial temperature).
+
+`HaberBoschwAbsorber` : two `Reactor`. First is HB, second is Abs. 
+- **name** : str name
+- **description** : str, description of system
+- **delt** : numeric, size of timestep in min. Default 0.0001.
+- **ri** : Inner radius of HB in cm. Default 0.
+- **ro** : Outer radius of HB in cm. Default 10.
+- **ro2** : Outer radial of Abs in cm. Default 15. 
+- **delr1** : Radial discretization step in HB. Default 0.2.
+- **delr2** : Radial discretization step in Abs. Default 0.1.
+- **w1** : wall thickness of HB. Default -1 (determined in code)
+- **w2** : wall thickness of Abs. Default -1 (determined in code)
+- **w_ins** : thickness of insultation around absorber (not insulation on HB). Default -1 (same as outer radius)
+- **d1** : particle diameter in HB in cm. Default 0.5.
+- **d2** : particle diameter in Abs in cm. Default 0.1.
+- **l** : reactor length in cm. Default 30.
+- **dell** : Axial discretization step. Default is 0.4.
+- **p01** : Initial pressure in HB in bar. Default is 200.
+- **T01** : Initial temperature in HB in C. Default is -1 (det by Abs).
+- **h_cat** : Enthalpy of catalysis in Joule per mole. Default 46000. 
+- **x01** : Initial mole fractions [N2, H2, NH3]. Default [0.245,0.735,0.02].
+- **p02** : Initial pressure in Abs in bar. Default is -1 (det by vapour pressure)
+- **T02** : Initial temperature in Abs in C. Default is -1 (det by equilibrium).
+- **x02** : Initial mole fractions [N2, H2, NH3]. Default [0,0,1].
+- **cat_typ** : Str of either "Fe" or "Ru". Default "Fe".
+- **T_amb** : ambient temperature in C. Default 25.
+- **h_abs** : enthalpy of absorption in Joule per mole. Default 0. (determined from <AbsType>)
+- **s_abs** : entropy of absorption in Joule per mole per K. Default 0. (determined from <AbsType>)
+- **mm_abs** : molar mass of absorbent. Default 0. (determined from <AbsType>)
+- **abs_type** : str of absorbent type to extract from database. Default "MnCl2(1-2)". 
+- **accum0** : numeric [0,1] of initial molar ratio of ammonia in absorbent. Default 1.
+- **kabs** : dictionary of kinetic absorption parameters for absorbent. Default {'kabs':1E5,'Eaabs':60000,'kdes':1E5,'Eades':60000}.
+- **k** : dictionary of thermal conductivities, Joule per min per cm per C. Default {'Sol':-1,'Cat':6,'Abs':0.3,'N2':0.03,'H2':0.18,'NH3':0.042,'SS':9,'Ins':0.024}
+- **dens** : dictionary of densities, g per cm**3. Default {'Cat':1,'Abs':0.5,'SS':8,'Ins':0.025}
+- **cp** : dictionary of heat capacity. Joule per g per K for solids. Joule per mole per K for gases. Default {'Cat':0.5,'Abs':1,'N2':-1,'H2':-1,'NH3':-1,'SS':0.5,'Ins':0.8}
+- **diff** : standard diffusion coeffcient in cm**2 per s. Default 0.5. 
+- **eps** : void fraction of bed. Default 0.4.
+- **tor** : tortuosity. Default 3. 
+- **heat_inner** : dictionary of heat flux profile along inner boundary of HB in Joule per cm**2 per min as a functon of time (keys are time). Default {0:[]}.
+- **heat_outer** : dictionary of heat flux profile along outer boundary pf Abs in Joule per cm**2 per min as a functon of time (keys are time). Default {0:[]}.
+- **T_inner** : dictionary of temperaure along inner boundary of HB in C as a functon of time (keys are time). Default {0:[]}.
+- **gas_flow1** : str of gas flow direction in HB either "Radial" or "Axial". Default "Axial".
+- **gas_flow2** : str of gas flow direction in Abs either "Radial" or "Axial". Default "Radial".
+- **bound_cond1** : str of gas flow boundary condition in HB either "Inside/Top" or "Outside/Bottom". Default "Inside/Top".
+- **bound_cond2** : str of gas flow boundary condition in Abs either "Inside/Top" or "Outside/Bottom". Default "Inside/Top".
+- **imp_flow1** : dictionary of imposed flow in HB in mole per min at boundary condition over time. Positive flow is into system (keys are time). Default {0:50}
+- **imp_flow2** : dictionary of imposed flow in Abs in mole per min at boundary condition over time. Positive flow is into system (keys are time). Default {0:0}
+- **gas_inlet1** : dictionary of mole fraction of gas inlet in HB over time (keys are time). Default {0:[0.245,0.735,0.02]}..
+- **gas_inlet2** : dictionary of mole fraction of gas inlet in Abs over time (keys are time). Default {0:[0,0,1]}.
+- **T_in1** : dictionary of the HB inlet gas temperature over time (keys are time). Default {0:-1}.
+- **T_in2** : dictionary of the Abs inlet gas temperature over time (keys are time). Default {0:30}.
+
+`SingleVesselwAbsorber` : two `Reactor`. First is SV, second is Abs. 
+- **name** : str name
+- **description** : str, description of system
+- **delt** : numeric, size of timestep in min. Default 0.0001.
+- **ri** : Inner radius of SV in cm. Default 0.
+- **ro** : Outer radius of SV in cm. Default 10.
+- **ro2** : Outer radial of Abs in cm. Default 15. 
+- **delr1** : Radial discretization step in SV. Default 0.2.
+- **delr2** : Radial discretization step in Ans. Default 0.1.
+- **w1** : wall thickness of SV. Default -1 (determined in code)
+- **w2** : wall thickness of Abs. Default -1 (determined in code)
+- **w_ins** : thickness of insultation around absorber (not insulation on SV). Default -1 (same as outer radius)
+- **d1** : particle diameter in SV in cm. Default 0.5.
+- **d2** : particle diameter in Abs in cm. Default 0.5.
+- **l** : reactor length in cm. Default 30.
+- **dell** : Axial discretization step. Default is 0.4.
+- **p01** : Initial pressure in SV in bar. Default is 50.
+- **T01** : Initial temperature in SV in C. Default is -1 (det by Abs).
+- **h_cat** : Enthalpy of catalysis in Joule per mole. Default 45900. 
+- **x01** : Initial mole fractions [N2, H2, NH3]. Default [0.245,0.735,0.02].
+- **p02** : Initial pressure in Abs in bar. Default is -1 (det by vapour pressure)
+- **T02** : Initial temperature in Abs in C. Default is -1 (det by equilibrium).
+- **x02** : Initial mole fractions [N2, H2, NH3]. Default [0,0,1].
+- **cat_typ** : Str of either "Fe" or "Ru". Default "Fe".
+- **T_amb** : ambient temperature in C. Default 25.
+- **rat** : ratio of catalyst to absorbent. Default 1. 
+- **h_abs1** : enthalpy of absorption in SV in Joule per mole. Default 0. (determined from <AbsType>)
+- **s_abs1** : entropy of absorption in SV in Joule per mole per K. Default 0. (determined from <AbsType>)
+- **mm_abs1** : molar mass of absorbent in SV. Default 0. (determined from <AbsType>)
+- **abs_type1** : str of absorbent type in SV to extract from database. Default "MnCl2(0-1)". 
+- **accum01** : numeric [0,1] of initial molar ratio of ammonia in absorbent in SV. Default 0
+- **kabs1** : dictionary of kinetic absorption parameters for absorbent in SV. Default {'kabs':1E5,'Eaabs':60000,'kdes':1E5,'Eades':60000}.
+- **h_abs2** : enthalpy of absorption in Abs in Joule per mole. Default 0. (determined from <AbsType>)
+- **s_abs2** : entropy of absorption in Abs in Joule per mole per K. Default 0. (determined from <AbsType>)
+- **mm_abs2** : molar mass of absorbent in Abs. Default 0. (determined from <AbsType>)
+- **abs_type2** : str of absorbent type in Abs to extract from database. Default "MnCl2(1-2)". 
+- **accum02** : numeric [0,1] of initial molar ratio of ammonia in absorbent in Abs. Default 1
+- **kabs2** : dictionary of kinetic absorption parameters for absorbent in Abs. Default {'kabs':1E5,'Eaabs':60000,'kdes':1E5,'Eades':60000}.
+- **k** : dictionary of thermal conductivities, Joule per min per cm per C. Default {'Sol':-1,'Cat':6,'Abs':0.3,'N2':0.03,'H2':0.18,'NH3':0.042,'SS':9,'Ins':0.024}
+- **dens** : dictionary of densities, g per cm**3. Default {'Cat':1,'Abs':0.5,'SS':8,'Ins':0.025}
+- **cp** : dictionary of heat capacity. Joule per g per K for solids. Joule per mole per K for gases. Default {'Cat':0.5,'Abs':1,'N2':-1,'H2':-1,'NH3':-1,'SS':0.5,'Ins':0.8}
+- **diff** : standard diffusion coeffcient in cm**2 per s. Default 0.5. 
+- **eps** : void fraction of bed. Default 0.4.
+- **tor** : tortuosity. Default 3. 
+- **heat_inner** : dictionary of heat flux profile along inner boundary of SV in Joule per cm**2 per min as a functon of time (keys are time). Default {0:[]}.
+- **heat_outer** : dictionary of heat flux profile along outer boundary pf Abs in Joule per cm**2 per min as a functon of time (keys are time). Default {0:[]}.
+- **T_inner** : dictionary of temperaure along inner boundary of SV in C as a functon of time (keys are time). Default {0:[]}.
+- **gas_flow1** : str of gas flow direction in HB either "Radial" or "Axial". Default "Radial".
+- **gas_flow2** : str of gas flow direction in Abs either "Radial" or "Axial". Default "Radial".
+- **bound_cond1** : str of gas flow boundary condition in HB either "Inside/Top" or "Outside/Bottom". Default "Outside/Bottom".
+- **bound_cond2** : str of gas flow boundary condition in Abs either "Inside/Top" or "Outside/Bottom". Default "Inside/Top".
+- **imp_flow1** : dictionary of imposed flow in SV in mole per min at boundary condition over time. Positive flow is into system (keys are time). Default {0:0}
+- **imp_flow2** : dictionary of imposed flow in Abs in mole per min at boundary condition over time. Positive flow is into system (keys are time). Default {0:0}
+- **gas_inlet1** : dictionary of mole fraction of gas inlet in SV over time (keys are time). Default {0:[0.25,0.75,0]}.
+- **gas_inlet2** : dictionary of mole fraction of gas inlet in Abs over time (keys are time). Default {0:[0,0,1]}.
+- **T_in1** : dictionary of the SV inlet gas temperature over time (keys are time). Default {0:-1}.
+- **T_in2** : dictionary of the Abs inlet gas temperature over time (keys are time). Default {0:30}.
+

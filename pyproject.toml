@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools", "wheel", "setuptools_scm", "build"]  # Build requirements
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "absorbhx_package"
+dynamic = ["version"]
+description = "A Python package for simulating absorption based heat storage called Absorb-HX."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Collin Smith", email = "cjs227@cam.ac.uk" }
+]
+keywords = ["ammonia", "absorption", "renewable", "heat"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries"
+]
+
+# Runtime dependencies
+dependencies = [
+    "numpy",
+    "pandas",
+    "tqdm"
+]
+
+[project.urls]
+"Source" = "https://github.com/cjs227/absorbhx_package"
+"Issues" = "https://github.com/cjs227/absorbhx_package/issues"
+
+
+[tool.setuptools_scm]
+version_scheme = "post-release"
+local_scheme = "no-local-version"
+write_to = "absorbhxsystem/version.py"  # Where to write the dynamic version
+
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.setuptools.package-data]
+"absorbhxsystem" = ["data/*"]
+
+
+[project.scripts]
+absorbhxsystem = "absorbhxsystem.cli:main"
