@@ -1,0 +1,28 @@
+LICENSE
+README.md
+pyproject.toml
+absorbhx_package.egg-info/PKG-INFO
+absorbhx_package.egg-info/SOURCES.txt
+absorbhx_package.egg-info/dependency_links.txt
+absorbhx_package.egg-info/entry_points.txt
+absorbhx_package.egg-info/requires.txt
+absorbhx_package.egg-info/scm_file_list.json
+absorbhx_package.egg-info/scm_version.json
+absorbhx_package.egg-info/top_level.txt
+absorbhxsystem/__init__.py
+absorbhxsystem/base_system.py
+absorbhxsystem/version.py
+absorbhxsystem/absorbhxreactor/README.md
+absorbhxsystem/absorbhxreactor/__init__.py
+absorbhxsystem/absorbhxreactor/base_reactor.py
+absorbhxsystem/absorbhxreactor/config.py
+absorbhxsystem/absorbhxreactor/reactions.py
+absorbhxsystem/absorbhxreactor/reactor_sizing.py
+absorbhxsystem/absorbhxreactor/transport.py
+absorbhxsystem/absorbhxreactor/util.py
+absorbhxsystem/data/Absorbent_database.csv
+absorbhxsystem/preset/README.md
+absorbhxsystem/preset/__init__.py
+absorbhxsystem/preset/preset_system.py
+docs/Model Equations.docx
+docs/~$del Equations.docx

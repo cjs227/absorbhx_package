@@ -1,0 +1,19 @@
+{
+  "files": [
+    "LICENSE",
+    "README.md",
+    "absorbhxsystem\\__init__.py",
+    "absorbhxsystem\\absorbhxreactor\\README.md",
+    "absorbhxsystem\\absorbhxreactor\\__init__.py",
+    "absorbhxsystem\\absorbhxreactor\\base_reactor.py",
+    "absorbhxsystem\\base_system.py",
+    "absorbhxsystem\\data\\Absorbent_database.csv",
+    "absorbhxsystem\\preset\\README.md",
+    "absorbhxsystem\\preset\\__init__.py",
+    "absorbhxsystem\\preset\\preset_system.py",
+    "absorbhxsystem\\version.py",
+    "docs\\Model Equations.docx",
+    "docs\\~$del Equations.docx",
+    "pyproject.toml"
+  ]
+}
