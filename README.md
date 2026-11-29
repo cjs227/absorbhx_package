@@ -5,6 +5,7 @@ The **AbsorbHX Package** is a Python package designed to simulate a heat storage
 ## Version Information:
 
 v0.0.post3 : version used in the publication "Absorption-based heat storage for electrification of dynamic power-to-chemicals processes" DOI: 10.1016/j.cej.2026.177382 
+
 v1.0.0 : updated package with more generalized functionality and more readable structure. 
 
 ## Information:
