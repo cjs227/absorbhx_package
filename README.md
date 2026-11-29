@@ -2,6 +2,11 @@
 
 The **AbsorbHX Package** is a Python package designed to simulate a heat storage system using absorbents, termed Absorb-HX, as well as catalytic reactors (e.g. Haber-Bosch) and integrated reactors (e.g. Single-Vessel). 
 
+## Version Information:
+
+v0.0.post3 : version used in the publication "Absorption-based heat storage for electrification of dynamic power-to-chemicals processes" DOI: 10.1016/j.cej.2026.177382 
+v1.0.0 : updated package with more generalized functionality and more readable structure. 
+
 ## Information:
 
 This building block of this package is the `Reactor` class, which encompasses catalytic, absorbent, integrated and inert reactors. The information on the `Reactor` class can be found in its module. 
