@@ -22,7 +22,7 @@ from .reactions import _getratecat, _getrateabs
 from .transport_parameters import _getk, _getk0, _getdi0, _getdi
 
 #import transport functions 
-from .transport_function import _getgasmove, _getcond, _getdiff, _getconv 
+from .transport_functions import _getgasmove, _getcond, _getdiff, _getconv 
 
 # import temperature and concentration update functions
 from .update_functions import _get_delT, _get_dele, _get_delT_ins, _get_delT_wall, _get_xn
@@ -202,16 +202,16 @@ class Reactor:
 
         # assert that all of the gas components are specified in the cp , k , mm and x0 dictionaries
         if any([c not in params['cp'].keys() for c in params['comps']]):
-            print("Missing a component in the heat capacity .... quiting")
+            print("Missing a component in the heat capacity .... quitting")
             return
         if any([c not in params['mm'].keys() for c in params['comps']]):
-            print("Missing a component in the molar mass .... quiting")
+            print("Missing a component in the molar mass .... quitting")
             return
         if any([c not in params['k'].keys() for c in params['comps']]):
-            print("Missing a component in the thermal conductivity .... quiting")
+            print("Missing a component in the thermal conductivity .... quitting")
             return
         if any([c not in params['x0'].keys() for c in params['comps']]):
-            print("Missing a component in the initial concentrations .... quiting")
+            print("Missing a component in the initial concentrations .... quitting")
             return
 
         if 'Inert' not in params['k']: 
@@ -302,6 +302,33 @@ class Reactor:
                 self.accum = np.ones((self.nl,self.nr)) #start full for absorber
         else:
             self.accum = self.accum0 * np.ones((self.nl,self.nr)) #otherwise, set absorbent state to that which was specified.
+
+        # return array of conduction to zeros
+        self.cond = np.zeros_like(self.cond) 
+
+        # return array of convection to zeros
+        self.conv = np.zeros_like(self.conv) 
+
+        # return array of heat_move to zeros 
+        self.heat_move = np.zeros_like(self.heat_move) 
+
+        # return array of catalytic rate to zeros 
+        self.rate_cat = np.zeros_like(self.rate_cat) 
+
+        # return array of absorption rate to zeros 
+        self.rate_abs = np.zeros_like(self.rate_abs) 
+
+        # return array of hw to zeros
+        self.hw_outer = np.zeros_like(self.hw_outer)
+
+        # return array of k0 to zeros 
+        self.k0 = np.zeros_like(self.k0) 
+
+        # return array of keff to zeros
+        self.keff = np.zeros_like(self.keff) 
+
+        # return array of rey to zeros 
+        self.rey = np.zeros_like(self.rey)  
 # ---------------------------
 
 # ------------------------    

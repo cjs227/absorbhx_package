@@ -17,11 +17,11 @@ class System:
             delt =          0.0001, # timestep in min
             typ1 =          "Empty", # type of Reactor 1 ('HB','Abs','SV','Gen')
             typ2 =          "Empty", # type of Reactor 2 ('HB','Abs','SV','Gen')
-            ri1 =           0, # inner radius Reactor 1 in cm
-            ro1 =           0, # outer radius of Reactor 1 in cm
+            r_i1 =          0, # inner radius Reactor 1 in cm
+            r_o1 =          0, # outer radius of Reactor 1 in cm
             delr1 =         0.1, # step for Reactor 1
-            ri2 =           0,  # inner radius of Reactor 2 (normally determined based on inner radius of Reactor 2)
-            ro2 =           0, # outer radius of Reactor 2 in cm
+            r_i2 =          0,  # inner radius of Reactor 2 (normally determined based on inner radius of Reactor 2)
+            r_o2 =          0, # outer radius of Reactor 2 in cm
             delr2 =         0.1,  # step for Reactor 2
             l =             0, # length in cm
             dell =          0.1, # step in length in cm
@@ -64,8 +64,8 @@ class System:
         if typ2 != "Empty" and params1['T0'] == -1: 
             Reactor2_dummy =Reactor(
                 typ2,
-                ri2,
-                ro2,
+                r_i2,
+                r_o2,
                 delr2,
                 l,
                 dell,
@@ -79,8 +79,8 @@ class System:
                 'Reactor1',
                 Reactor(
                     typ1,
-                    ri1,
-                    ro1,
+                    r_i1,
+                    r_o1,
                     delr1,
                     l,
                     dell,
@@ -94,7 +94,7 @@ class System:
                 Reactor(
                     typ2,
                     getattr(self.Reactor1,'r')[-1],
-                    ro2,
+                    r_o2,
                     delr2,
                     l,
                     dell,
@@ -110,8 +110,8 @@ class System:
                 'Reactor1',
                 Reactor(
                     typ1,
-                    ri1,
-                    ro1,
+                    r_i1,
+                    r_o1,
                     delr1,
                     l,
                     dell,
@@ -126,7 +126,7 @@ class System:
                 Reactor(
                     typ2,
                     getattr(self.Reactor1,'r')[-1], # inner radius from outer radius of inner reactor
-                    ro2,
+                    r_o2,
                     delr2,
                     l,
                     dell,
@@ -146,8 +146,8 @@ class System:
                 'Reactor1',
                 Reactor(
                     typ1,
-                    ri1,
-                    ro1,
+                    r_i1,
+                    r_o1,
                     delr1,
                     l,
                     dell,
@@ -160,8 +160,8 @@ class System:
                 'Reactor2',
                 Reactor(
                     typ2,
-                    ri2,
-                    ro2,
+                    r_i2,
+                    r_o2,
                     delr2,
                     l,
                     dell,
@@ -360,8 +360,8 @@ class System:
         ri1,
         ro1,
         delr1,
-        ri2, 
-        ro2,
+        r_i2, 
+        r_o2,
         delr2, 
         l,
         dell, 
@@ -376,8 +376,8 @@ class System:
         """
         if self.Reactor2.typ != 'Empty':
             self.Reactor2.size_parameters(
-                ri2,
-                ro2,
+                r_i2,
+                r_o2,
                 delr2,
                 l,
                 dell,
@@ -387,8 +387,8 @@ class System:
             self.Reactor2.set_sizing() 
             self.Reactor2.set_size_indexed() 
         self.Reactor1.size_parameters(
-            ri1,
-            ro1,
+            r_i1,
+            r_o1,
             delr1,
             l,
             dell,

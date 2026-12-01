@@ -14,10 +14,10 @@ class HeatExchangeAbsorber(System):
             
             # basic parameters for the System
             delt =          0.0001,
-            ri =            0,
-            ro =            2,
-            delr =          0.1,
-            ro2 =           5,
+            r_i =           0,
+            r_o =           2,
+            delr1 =         0.1,
+            r_o2 =          5,
             delr2 =         0.1,
             l =             100,
             dell =          0.5,
@@ -51,6 +51,10 @@ class HeatExchangeAbsorber(System):
 
         """
         # update the parameters in kwargs with defaults
+        if 'abs_type' in kwargs:
+            kwargs['abs_type2'] = kwargs['abs_type']
+        if 'w_ins' in kwargs:
+            kwargs['w_ins2'] = kwargs['w_ins']
         kwargs.setdefault('abs_type2', 'MnCl2(1-2)')
         kwargs.setdefault('accum02', 1)
         kwargs.setdefault('comps1', ['fluid'])
@@ -88,6 +92,12 @@ class HeatExchangeAbsorber(System):
             'Ins' :         0.024,
             'Ext' :         0.024
         })
+        kwargs.setdefault('mm1', {
+            'fluid' : 18,
+        })
+        kwargs.setdefault('mm2', {
+            'NH3' : 17,
+        })
         kwargs.setdefault('T0', -1)
         kwargs.setdefault('w_ins1', 0)
         kwargs.setdefault('w_ins2', -1) 
@@ -102,10 +112,10 @@ class HeatExchangeAbsorber(System):
             delt =          delt,
             typ1 =          'Gen',
             typ2 =          'Abs',
-            ri1 =           ri,
-            ro1 =           ro,
+            r_i1 =          r_i,
+            r_o1 =          r_o,
             delr1 =         delr1,
-            ro2 =           ro2,
+            r_o2 =          r_o2,
             delr2 =         delr2,
             l =             l,
             dell =          dell,
@@ -141,10 +151,10 @@ class SingleVesselwAbsorber(System):
 
             # basic parameters of the system
             delt =          0.0001,
-            ri =            0,
-            ro =            10,
+            r_i =           0,
+            r_o =           10,
             delr1 =         0.2,
-            ro2 =           15,
+            r_o2 =          15,
             delr2 =         0.1,
             l =             30,
             dell =          0.4,
@@ -209,10 +219,10 @@ class SingleVesselwAbsorber(System):
             delt =          delt,
             typ1 =          'SV',
             typ2 =          'Abs',
-            ri1 =           ri,
-            ro1 =           ro,
-            ro2 =           ro2,
+            r_i1 =          r_i,
+            r_o1 =          r_o,
             delr1 =         delr1,
+            r_o2 =          r_o2,
             delr2 =         delr2,
             l =             l,
             dell =          dell,
@@ -249,10 +259,10 @@ class HaberBoschwAbsorber(System):
 
             # basic parameters of the System
             delt =          0.0001,
-            ri =            0,
-            ro =            10,
+            r_i =           0,
+            r_o =           10,
             delr1 =         0.2,
-            ro2 =           15,
+            r_o2 =          15,
             delr2 =         0.1,
             l =             30,
             dell =          0.4,
@@ -322,10 +332,10 @@ class HaberBoschwAbsorber(System):
             delt =          delt,
             typ1 =          'HB',
             typ2 =          'Abs',
-            ri1 =           ri,
-            ro1 =           ro,
+            r_i1 =          r_i,
+            r_o1 =          r_o,
             delr1 =         delr1,
-            ro2 =           ro2,
+            r_o2 =          r_o2,
             delr2 =         delr2,
             l =             l,
             dell =          dell,
@@ -360,8 +370,8 @@ class FlowAbsorber(System):
 
             # basic parameters of the System
             delt =          0.0001,
-            ri =            0,
-            ro =            10,
+            r_i =           0,
+            r_o =           10,
             delr =          0.2,
             l =             30,
             dell =          0.4,
@@ -404,8 +414,8 @@ class FlowAbsorber(System):
             description =   description,
             delt =          delt,
             typ1 =          'Abs',
-            ri1 =           ri,
-            ro1 =           ro,
+            r_i1 =          r_i,
+            r_o1 =          r_o,
             delr1 =         delr,
             w1 =            w,
             w_ins1 =        w_ins,
@@ -437,8 +447,8 @@ class HeatAbsorber(System):
 
             # basic parameters of the System
             delt =          0.0001,
-            ri =            1,
-            ro =            10,
+            r_i =           1,
+            r_o =           10,
             delr =          0.2,
             l =             30,
             dell =          0.4,
@@ -478,8 +488,8 @@ class HeatAbsorber(System):
             description =   description,
             delt =          delt,
             typ1 =          'Abs',
-            ri1 =           ri,
-            ro1 =           ro,
+            r_i1 =          r_i,
+            r_o1 =          r_o,
             delr1 =         delr,
             l =             l,
             dell =          dell,
@@ -509,8 +519,8 @@ class SingleVessel(System):
 
             # basic parameters of the System
             delt =          0.0001,
-            ri =            0,
-            ro =            10,
+            r_i =           0,
+            r_o =           10,
             delr =          0.2,
             l =             30,
             dell =          0.4,
@@ -555,8 +565,8 @@ class SingleVessel(System):
             description =   description,
             delt =          delt,
             typ1 =          'SV',
-            ri1 =           ri,
-            ro1 =           ro,
+            r_i1 =          r_i,
+            r_o1 =          r_o,
             delr1 =         delr,
             l =             l,
             dell =          dell,
@@ -584,8 +594,8 @@ class HaberBosch(System):
 
             # basic parameters of the System
             delt =          0.0001,
-            ri =            0,
-            ro =            10,
+            r_i =           0,
+            r_o =           10,
             delr =          0.2, 
             l =             30,
             dell =          0.4,
@@ -628,8 +638,8 @@ class HaberBosch(System):
             description =   description,
             delt =          delt,
             typ1 =          'HB',
-            ri1 =           ri,
-            ro1 =           ro,
+            r_i1 =          r_i,
+            r_o1 =          r_o,
             delr1 =         delr, 
             l =             l,
             dell =          dell,

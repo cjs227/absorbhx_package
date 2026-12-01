@@ -111,7 +111,7 @@ def _get_ro_vm(self):
     """
     if self.ro_0 != -1:
         vm = np.ones_like(self.T[:,:-1]) / (self.ro_0 * (1/ np.mean([self.mm[c] * self.x0[c] for c in self.comps])))
-        ro = self.ro_0 * np.ones_like(self.T) 
+        ro = self.ro_0 * np.ones_like(self.T[:,:-1]) 
     else:
         mm_ave = np.zeros_like(self.T[:,:-1])
         for i,c in enumerate(self.comps):
