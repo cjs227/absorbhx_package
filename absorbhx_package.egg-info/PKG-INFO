@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: absorbhx_package
-Version: 1.0.1.dev0
+Version: 1.0.1.dev1
 Summary: A Python package for simulating absorption based heat storage called Absorb-HX.
 Author-email: Collin Smith <cjs227@cam.ac.uk>
 License: MIT License

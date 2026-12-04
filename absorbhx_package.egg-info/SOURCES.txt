@@ -17,6 +17,7 @@ absorbhxsystem/__pycache__/__init__.cpython-312.pyc
 absorbhxsystem/__pycache__/__init__.cpython-39.pyc
 absorbhxsystem/__pycache__/base_system.cpython-312.pyc
 absorbhxsystem/__pycache__/base_system.cpython-39.pyc
+absorbhxsystem/__pycache__/config_system.cpython-312.pyc
 absorbhxsystem/__pycache__/version.cpython-312.pyc
 absorbhxsystem/__pycache__/version.cpython-39.pyc
 absorbhxsystem/absorbhxreactor/README.md
@@ -36,6 +37,7 @@ absorbhxsystem/absorbhxreactor/__pycache__/base_reactor.cpython-312.pyc
 absorbhxsystem/absorbhxreactor/__pycache__/base_reactor.cpython-39.pyc
 absorbhxsystem/absorbhxreactor/__pycache__/config.cpython-312.pyc
 absorbhxsystem/absorbhxreactor/__pycache__/config.cpython-39.pyc
+absorbhxsystem/absorbhxreactor/__pycache__/config_reactor.cpython-312.pyc
 absorbhxsystem/absorbhxreactor/__pycache__/reactions.cpython-312.pyc
 absorbhxsystem/absorbhxreactor/__pycache__/reactions.cpython-39.pyc
 absorbhxsystem/absorbhxreactor/__pycache__/reactor_sizing.cpython-312.pyc

@@ -48,6 +48,7 @@ The `System` methods are:
     - "Accum Axial/Radial XX%" [Axial or Radial slice at XX% position]
     - "Average Accum Axial/Radial XX%" [Axial or Radial slice at XX% position]
     - "Total Accum"
+    - 'Energy Stored"
 - `recordsystem` : records the desired parameters in the attribute `record`
 - `saverecording` : transfer the attribute `record` into a new attribute of **name** which is a DataFrame
 - `printrecording` : prints the recording **name** to an excel workbook **filename**. The independent system parameters are in the first two sheets, the dependent variables that do not have an axial/radial dimension are presented together in the next sheet. Dependent variables with an axial/radial dimension are presented in individual sheets. 
