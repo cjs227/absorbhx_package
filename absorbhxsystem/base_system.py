@@ -6,10 +6,15 @@ defines the absorb-hx system class, its methods, as well as a series of subclass
 """
 import numpy as np
 import tqdm
+import copy 
+import re 
 from .absorbhxreactor.base_reactor import Reactor
+from .config_system import time_variables, recordable_vars 
 
 
 class System:
+    time_variables = time_variables 
+
     def  __init__(
             self,
             name,
@@ -357,8 +362,8 @@ class System:
 
     def change_size(
         self,
-        ri1,
-        ro1,
+        r_i1,
+        r_o1,
         delr1,
         r_i2, 
         r_o2,
@@ -374,8 +379,8 @@ class System:
         Changes the size of the reactors in the system while keeping all of the other parameters the same.
         Requires a full specification of all sizing variables for each Reactor (even if unchanged). 
         """
-        if self.Reactor2.typ != 'Empty':
-            self.Reactor2.size_parameters(
+        if self.Reactor2.type != 'Empty':
+            self.Reactor2._size_parameters(
                 r_i2,
                 r_o2,
                 delr2,
@@ -384,9 +389,9 @@ class System:
                 w2,
                 w_ins2,
             )
-            self.Reactor2.set_sizing() 
-            self.Reactor2.set_size_indexed() 
-        self.Reactor1.size_parameters(
+            self.Reactor2._set_sizing() 
+            self.Reactor2._set_size_indexed() 
+        self.Reactor1._size_parameters(
             r_i1,
             r_o1,
             delr1,
@@ -395,8 +400,8 @@ class System:
             w1,
             w_ins1,
         )
-        self.Reactor1.set_sizing()
-        self.Reactor1.set_size_indexed()
+        self.Reactor1._set_sizing()
+        self.Reactor1._set_size_indexed()
 
         return
 
@@ -420,7 +425,55 @@ class System:
         #iterate through the kwargs and assign to the object
         for key,val in kwargs.items(): 
             setattr(self,key,val)
+    
+    def save_state(
+        self
+        ):
+        """
+        Return dictionary of the time-variable state of the reactor 
+        """
+        state = {}
+        state['t'] = getattr(self,'t')
+        state['recording'] = getattr(self,'recording') if hasattr(self, 'recording') else {}
+        for r in [1,2]:
+            state[r] = {} 
+            for v in self.time_variables:
+                state[r][v] = getattr(getattr(self, f"Reactor{r}"), v).copy()
+        return state
+    
+    def restore_state(
+        self,
+        state,
+        ):
+        """
+        Restore a previous state to Reactors 1 and 2
+        """
+        setattr(self,'t',state['t'])
+        setattr(self,'recording',state['recording'])
+        for r in [1,2]:
+            for v in self.time_variables:
+                setattr(getattr(self, f"Reactor{r}"), v, state[r][v])
 
+    def check_vars(self, r1, r2):
+        """
+        check the variables to record are valid. 
+        """
+        for i,r in enumerate([r1,r2]):
+            for v in r:
+                for p in recordable_vars.values():
+                    match = re.match(p,v)
+                    if match:
+                        # if it is a concentration variable, check that the component matches
+                        if match.re.groups > 0 and match.group(1) in ["Concentration","Average Concentration"]:
+                            if match.group(2) not in getattr(getattr(self,f"Reactor{i+1}"),'comps'):
+                                raise ValueError(f"Invalid concentration component {match.group(2)} in variable {v}")
+                        # similarly for flow variable
+                        if match.re.groups > 0 and match.group(1) in ["Average Flow"]:
+                            if match.group(2) not in getattr(getattr(self,f"Reactor{i+1}"),'comps'):
+                                raise ValueError(f"Invalid flow component {match.group(2)} in variable {v}")
+                        break
+                else:
+                    raise ValueError(f"Invalid recording variable {v}.")
 
     
     def runsystem(
@@ -452,9 +505,12 @@ class System:
         None.
 
         """
+        # check that all the variables to record are valid
+        self.check_vars(record1, record2)
+
         i_record = 0
         # find the intended index step for recording variables
-        deli_record = round(delt_record/self.delt,0)
+        deli_record = int(round(delt_record/self.delt,0))
         # check the record timestep is greater than true timestep
         if deli_record <= 0:
             print("Error. Record timestep smaller than system timestep")
@@ -481,11 +537,11 @@ class System:
                 # Exit if the system is unstable
                 if not stable:
                     print("Error. System became unstable. Quiting system execution")
-                    return 'Error'
+                    return 'Unstable'
                 
                 i_record += 1
             
-            return ''
+            return 'Stable'
         else:
             for I in range(int(round(time/self.delt,0))):
                 if i_record == 0 or i_record%deli_record == 0 or i_record == int(round(time/self.delt,0))-1:
@@ -498,10 +554,106 @@ class System:
                 stable = System.checkstable(self) #check that the system is not unstable
                 if not stable:
                     print("Error. System became unstable. Quiting system execution")
-                    return 'Error'
+                    return 'Unstable'
                 i_record += 1
-            return ''
+            return 'Stable'
         # ----------------------  END - runsystem
+
+    def runsystem_safe(
+        self,
+        initial_time = 0.1,
+        min_delt = None,
+        **kwargs
+    ):
+        """
+        Runs system, but automatically restarts with temporary lower delta t if it becomes unstable
+        """
+        original_delt = copy.copy(self.delt)
+        original_time = kwargs.get('time',1)
+
+        if min_delt is None:
+            min_delt = original_delt / 1000 
+
+        remaining_time = original_time 
+        current_delt = original_delt 
+
+        try: 
+            while remaining_time > 0:
+
+                # Save the last stable state
+                saved_state = self.save_state()
+
+                # First attempt: run all remaining time with original timestep
+                self.delt = original_delt
+
+                print(
+                    f"Attempting remaining {remaining_time:.4f} minutes "
+                    f"with original timestep {original_delt}"
+                )   
+
+                stable = self.runsystem(
+                    **{**kwargs, 'time': remaining_time}
+                )             
+
+                if stable == 'Stable':
+                    print("Simulation completed successfully.")
+                    return 'Stable'
+
+                # Determine the next increment
+                increment = min(initial_time, remaining_time)
+
+                # Original timestep failed: restore last stable state
+                self.restore_state(saved_state)
+
+                # Reduce timestep
+                current_delt = original_delt
+
+                while True:
+
+                    current_delt /= 10
+
+                    if current_delt < min_delt:
+                        print(
+                            f"Simulation failed. Minimum timestep "
+                            f"of {min_delt} reached."
+                        )
+                        return 'Unstable'
+
+                    print(
+                        f"Retrying {increment:.4f} minutes "
+                        f"with timestep {current_delt}"
+                    )
+
+                    # Always restore the same starting state
+                    self.restore_state(saved_state)
+                    self.delt = current_delt
+
+                    stable = self.runsystem(
+                        **{**kwargs, 'time': increment}
+                    )
+
+                    if stable == 'Stable':
+                        break
+
+                    print("Increment unstable. Reducing timestep further.")
+
+                # Increment succeeded: advance simulation
+                remaining_time -= increment
+
+                print(
+                    f"Increment successful. "
+                    f"{remaining_time:.4f} minutes remaining."
+                )
+
+                # Return to outer loop, which retries original timestep                   
+        
+        finally:
+            self.delt = original_delt 
+
+        return 'Stable'
+
+
+
     
     def gett_keys(
         self,
@@ -968,23 +1120,7 @@ class System:
             Variables to be saved from Reactor 1. The default is [].
         record2 : list of str, optional
             Variables to be save from Reactor 2. The default is [].
-        Variable options:
-        Concentration (CC) Axial/Radial (XX)%
-        Average Concentration (CC) Axial/Radial (XX)%
-        Average Flow (CC) In/Out
-        Temperature Axial/Radial (XX)% (includes wall)
-        Average Temperature Axial/Radial (XX)% (excludes wall)
-        Average Temperature
-        Conduction Inside/Outside
-        Total Conduction Inside/Outside
-        Net Heat Flow
-        Average Reaction/Absorption Axial/Radial (XX)%
-        Total Reaction/Absorption
-        Total Heat Load
-        Accum Axial/Radial (XX)%
-        Average Accum Axial/Radial (XX)%
-        Total Accum
-        
+        See config_system.py for variable options.        
 
         Returns
         -------
@@ -1205,7 +1341,14 @@ class System:
                     else:
                         self.recording[v+'_R'+reactor] += [np.sum(np.array([np.sum(getattr(getattr(self,'Reactor'+reactor),'accum')[i,:]*(np.array(getattr(getattr(self,'Reactor'+reactor),'m_abs'))/getattr(getattr(self,'Reactor'+reactor),'m_abs_total'))) for i in range(getattr(getattr(self,'Reactor'+reactor),'nl'))]))]
                 
-                
+                # record TOTAL ENERGY STORAGE IN ABSORBENT (in kWh)
+                elif v[0:6] == 'Energy': 
+                    if getattr(getattr(self,'Reactor'+reactor),'m_abs_total') == 0:
+                        self.recording[v+'_R'+reactor] += ['Error']
+                    else:
+                        self.recording[v+'_R'+reactor] += [getattr(getattr(self,'Reactor'+reactor),'h_abs')* (1/3600)*np.sum(np.array([np.sum((1-getattr(getattr(self,'Reactor'+reactor),'accum')[i,:])*(np.array(getattr(getattr(self,'Reactor'+reactor),'m_abs'))/getattr(getattr(self,'Reactor'+reactor),'mm_abs'))) for i in range(getattr(getattr(self,'Reactor'+reactor),'nl'))]))]
+
+
                 # record TOTAL HEAT FLOW radial or axial 
                 elif v[0:3] == 'Net': 
                     if getattr(self,'gas_flow'+reactor) == 'Axial':

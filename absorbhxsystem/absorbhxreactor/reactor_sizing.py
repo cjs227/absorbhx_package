@@ -156,3 +156,5 @@ def set_size_indexed(
     self.h = np.zeros((self.x.shape[1],self.x.shape[2])) # enthalpy of reaction
     self.ha = np.zeros((self.x.shape[1],self.x.shape[2])) # enthalpy of absorption
     self.heat_move = np.zeros((2,self.nl+1,self.nr+1)) # heat movement
+    self.cond_inner = []
+    self.hw_outer = np.zeros((self.nl)) 

@@ -28,7 +28,7 @@ from .transport_functions import _getgasmove, _getcond, _getdiff, _getconv
 from .update_functions import _get_delT, _get_dele, _get_delT_ins, _get_delT_wall, _get_xn
 
 # import the default Reactor parameters
-from .config import default_params 
+from .config_reactor import default_params 
 
 
 
